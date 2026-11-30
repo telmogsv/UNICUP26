@@ -700,7 +700,7 @@ function renderStandings(){
 function groupScorers(arr){
   const counts={},order=[];
   arr.map(n=>String(n).replace(/\s*\(p\)\s*$/i,'').trim()).forEach(n=>{if(!counts[n]){counts[n]=0;order.push(n);}counts[n]++;});
-  return order.map(n=>counts[n]>1?n+' ×'+counts[n]:n);
+  return order.map(n=>n+' ×'+counts[n]);
 }
 function renderSchedule(){
   const g=document.getElementById('sched-grid');
