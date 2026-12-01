@@ -509,11 +509,11 @@ let STANDINGS = [
   {pos:2, team:'G10A',gp:2,w:2,d:0,l:0,gf:17,ga:1, gd:16, pts:6},
   {pos:3, team:'G12A',gp:2,w:2,d:0,l:0,gf:7, ga:0, gd:7,  pts:6},
   {pos:4, team:'G7A', gp:1,w:1,d:0,l:0,gf:14,ga:0, gd:14, pts:3},
-  {pos:5, team:'Staff',gp:2,w:1,d:0,l:1,gf:2,ga:3, gd:-1, pts:3},
-  {pos:6, team:'G9A', gp:1,w:0,d:0,l:1,gf:0, ga:1, gd:-1, pts:0},
-  {pos:7, team:'G8A', gp:1,w:0,d:0,l:1,gf:0, ga:3, gd:-3, pts:0},
+  {pos:5, team:'G8A', gp:2,w:1,d:0,l:1,gf:11,ga:3, gd:8,  pts:3},
+  {pos:6, team:'Staff',gp:2,w:1,d:0,l:1,gf:2,ga:3, gd:-1, pts:3},
+  {pos:7, team:'G9A', gp:1,w:0,d:0,l:1,gf:0, ga:1, gd:-1, pts:0},
   {pos:8, team:'G6A', gp:2,w:0,d:0,l:2,gf:1, ga:8, gd:-7, pts:0},
-  {pos:9, team:'G12B',gp:1,w:0,d:0,l:1,gf:1, ga:15,gd:-14,pts:0},
+  {pos:9, team:'G12B',gp:2,w:0,d:0,l:2,gf:1, ga:26,gd:-25,pts:0},
   {pos:10,team:'G6B', gp:2,w:0,d:0,l:2,gf:0, ga:29,gd:-29,pts:0},
 ];
 
@@ -541,7 +541,7 @@ let MATCHES = [
   {id:6, date:'Tue 17/11',home:'G6A',  away:'G12A', sH:0,  sA:6,  played:true, stage:'2nd Round',scorers:{h:[],a:['Alejandro','Alejandro','Alejandro','Nikola','Nikola','German']},lineup:{h:{f:'3-2-3',gk:'Teo',rows:[['Lottie','Heoyang','Oscar'],['Pablo','Luca'],['Felipe','Pepe','Deniz']],bench:[]},a:{f:'3-3-2',gk:'Javier',rows:[[],[],[]],bench:[]}}},
   {id:7, date:'Thu 19/11',home:'G10A', away:'Staff', sH:2,sA:0,played:true,stage:'2nd Round',scorers:{h:['Marcos','Hugo'],a:[]},lineup:{h:{f:'3-3-2',gk:'Pablo',rows:[['Africa','Ellias','Errol'],['Ollie','Marcos','Guillermo'],['Hugo','Niels']],bench:[]},a:{f:'3-3-2',gk:'',rows:[[],[],[]],bench:[]}}},
   {id:8, date:'Mon 30/11',home:'G6B',  away:'G11A', sH:0,sA:15,played:true,stage:'2nd Round',scorers:{h:[],a:['Marco','Marco','Marco','Alex O','Marco','Marco','Daniel','Daniel','Marco','Marco','Pedro','Daniel','Marco','Pedro','Daniel']},lineup:{h:{f:'3-3-2',gk:'',rows:[[],[],[]],bench:[]},a:{f:'3-2-3',gk:'Pedro',rows:[['Maximos','Daniel','Alex O'],['Marco','Alex P'],['Lazar','Louis','Amina']],bench:['Benjamin']}}},
-  {id:9, date:'Tue 01/12',home:'G8A',  away:'G12B', sH:null,sA:null,played:false,stage:'2nd Round',scorers:{h:[],a:[]},lineup:{h:{f:'3-3-2',gk:'Miles',rows:[['Outa','Diego','Ayushman'],['Saul','Mugil','Aaron'],['Finley','Gaspard']],bench:[]},a:{f:'3-3-2',gk:'Evangeline',rows:[[],[],[]],bench:[]}}},
+  {id:9, date:'Tue 01/12',home:'G8A',  away:'G12B', sH:11,sA:0,played:true,stage:'2nd Round',scorers:{h:['Finley','Finley','Finley','Saul','Saul','Saul','Santiago','Santiago','Santiago','Mugil','Ayushman'],a:[]},lineup:{h:{f:'3-3-2',gk:'Miles',rows:[['Outa','Diego','Ayushman'],['Saul','Mugil','Aaron'],['Finley','Gaspard']],bench:[]},a:{f:'3-3-2',gk:'Evangeline',rows:[[],[],[]],bench:[]}}},
   {id:10,date:'Thu 03/12',home:'G9A',  away:'G7A',  sH:null,sA:null,played:false,stage:'2nd Round',scorers:{h:[],a:[]},lineup:{h:{f:'3-3-2',gk:'Gabriel',rows:[[],[],[]],bench:[]},a:{f:'3-2-3',gk:'Marc',rows:[['Julia','Leo','Otto'],['Manuel','Alonso'],['Paul','Sergio','Noah']],bench:[]}}},
   {id:11,date:'Fri 04/12',home:'G10A', away:'G11A', sH:null,sA:null,played:false,stage:'Semi-final',scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'3-2-3',gk:'Pedro',rows:[['Maximos','Daniel','Alex O'],['Marco','Alex P'],['Lazar','Louis','Amina']],bench:[]}}},
   {id:12,date:'Mon 07/12',home:'G12A', away:'G7A',  sH:null,sA:null,played:false,stage:'Semi-final',scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'3-2-3',gk:'Marc',rows:[['Julia','Leo','Otto'],['Manuel','Alonso'],['Paul','Sergio','Noah']],bench:[]}}},
@@ -558,8 +558,9 @@ let GOLDEN_BOOT = [
   {rank:4, name:'Daniel',       team:'G11A', goals:4, against:'G6B (\u00d74)'},
   {rank:7, name:'Marcos',       team:'G10A', goals:3, against:'G12B (\u00d72), Staff'},
   {rank:7, name:'Alejandro',    team:'G12A', goals:3, against:'G6A (\u00d73)'},
-  {rank:9, name:'Manuel',       team:'G7A',  goals:2, against:'G6B (\u00d72)'},
-  {rank:9, name:'Alonso',       team:'G7A',  goals:2, against:'G6B (\u00d72)'},
+  {rank:7, name:'Finley',       team:'G8A',  goals:3, against:'G12B (\u00d73)'},
+  {rank:7, name:'Saul',         team:'G8A',  goals:3, against:'G12B (\u00d73)'},
+  {rank:7, name:'Santiago',     team:'G8A',  goals:3, against:'G12B (\u00d73)'},
 ];
 
 let FAIR_PLAY = [
@@ -647,10 +648,10 @@ const MEDIA = {
 };
 
 let STATS = [
-  ['Matches played','6 / 14'],['Total goals','43'],['Goals per match','7.2'],
-  ['Biggest win','G7A 14–0 G6B'],['Highest-scoring match','G12B 1–16 G10A'],
+  ['Matches played','9 / 14'],['Total goals','71'],['Goals per match','7.9'],
+  ['Biggest win','G6B 0–15 G11A'],['Highest-scoring match','G12B 1–15 G10A'],
   ['Penalty shootouts','0'],['Yellow cards','0'],['Red cards','0'],
-  ['Best attack','G10A (15 scored)'],['Best defence','G7A (0 conceded)'],
+  ['Best attack','G11A (18 scored)'],['Best defence','G11A (0 conceded)'],
   ['Money raised','€226 / €242 (93%)']
 ];
 
