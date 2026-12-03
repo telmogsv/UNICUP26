@@ -316,8 +316,9 @@ nav a:hover,nav a.active{color:var(--dark);border-bottom-color:var(--blue)}
 </div>
 
 <main>
-  <div class="schedule-notice" role="alert" style="margin:8px auto 0;max-width:900px;padding:12px 16px;border:2px solid #1CABE2;border-radius:10px;background:#fff;color:#0b3d5c;font-size:0.95rem;line-height:1.45;">
-    <strong>Schedule update:</strong> The matches on Thursday 26/11 and Friday 27/11 were cancelled because of fires in the area. All remaining matches have moved to the next game days (Monday, Tuesday, Thursday and Friday), and the Final has moved to Thursday 10/12.
+  <div class="schedule-notice" role="note" style="margin:8px auto 0;max-width:900px;padding:18px 20px;border:3px solid #1CABE2;border-radius:12px;background:#fff;color:#0b3d5c;text-align:center;line-height:1.3;">
+    <div style="font-size:clamp(1.4rem,4.5vw,2.4rem);font-weight:800;text-transform:uppercase">All game pictures can be seen in: ART (N:) &rarr; Football Tournament Nov 26</div>
+    <div style="font-size:clamp(1.1rem,3vw,1.6rem);font-weight:600;margin-top:8px">Very funny pictures, we recommend you check to see memories from past games!</div>
   </div>
   <div id="page-loading" class="loading-msg">Loading tournament data...</div>
   <div id="view-scroll" class="view active">
@@ -571,10 +572,10 @@ let GOLDEN_BOOT = [
 
 let FAIR_PLAY = [
   {team:'G10A',yellow:0,red:0,pts:0},{team:'G11A',yellow:0,red:0,pts:0},
-  {team:'G12A',yellow:0,red:0,pts:0},{team:'G12B',yellow:0,red:0,pts:0},
-  {team:'G6A', yellow:0,red:0,pts:0},{team:'G6B', yellow:0,red:0,pts:0},
-  {team:'G7A', yellow:0,red:0,pts:0},{team:'G8A', yellow:0,red:0,pts:0},
-  {team:'G9A', yellow:0,red:0,pts:0},{team:'Staff',yellow:0,red:0,pts:0},
+  {team:'G12A',yellow:0,red:0,pts:0},{team:'G6A', yellow:0,red:0,pts:0},
+  {team:'G6B', yellow:0,red:0,pts:0},{team:'G7A', yellow:0,red:0,pts:0},
+  {team:'G8A', yellow:0,red:0,pts:0},{team:'G9A', yellow:0,red:0,pts:0},
+  {team:'Staff',yellow:0,red:0,pts:0},{team:'G12B',yellow:1,red:0,pts:1},
 ];
 
 // Players data — will be overridden from Sheets
@@ -656,7 +657,7 @@ const MEDIA = {
 let STATS = [
   ['Matches played','9 / 14'],['Total goals','71'],['Goals per match','7.9'],
   ['Biggest win','G6B 0–15 G11A'],['Highest-scoring match','G12B 1–15 G10A'],
-  ['Penalty shootouts','0'],['Yellow cards','0'],['Red cards','0'],
+  ['Penalty shootouts','0'],['Yellow cards','1'],['Red cards','0'],
   ['Best attack','G11A (18 scored)'],['Best defence','G11A (0 conceded)'],
   ['Money raised','€226 / €242 (93%)']
 ];
