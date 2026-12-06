@@ -239,7 +239,7 @@ nav a:hover,nav a.active{color:var(--dark);border-bottom-color:var(--blue)}
 /* mobile polish */
 .header-logo{height:auto;width:min(92%,780px);max-width:92%}
 .nb-short{display:none}
-.bracket-svg-m{display:none;width:100%;aspect-ratio:346/262;height:auto}
+.bracket-svg-m{display:none;width:100%;aspect-ratio:346/294;height:auto}
 .b-card{background:var(--card);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:10px;border-left:4px solid var(--blue)}
 .b-title{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
 .b-match{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:15px}
@@ -354,8 +354,8 @@ nav a:hover,nav a.active{color:var(--dark);border-bottom-color:var(--blue)}
   <section id="knockout">
     <h2>Knockout Bracket</h2>
     <div class="card bracket-wrap">
-      <svg class="bracket-svg" id="bracket-svg" width="740" height="340" viewBox="0 0 740 340"></svg>
-    <svg class="bracket-svg-m" id="bracket-svg-m" viewBox="-3 0 346 262"></svg>
+      <svg class="bracket-svg" id="bracket-svg" width="790" height="340" viewBox="0 0 790 340"></svg>
+    <svg class="bracket-svg-m" id="bracket-svg-m" viewBox="-3 0 346 294"></svg>
     </div>
   </section>
 
@@ -511,16 +511,16 @@ function parseCSV(text){
 // STATIC DATA (fallback + base)
 // ════════════════════════════════════════════════════
 let STANDINGS = [
-  {pos:1, team:'G11A',gp:2,w:2,d:0,l:0,gf:18,ga:0, gd:18, pts:6},
-  {pos:2, team:'G10A',gp:2,w:2,d:0,l:0,gf:17,ga:1, gd:16, pts:6},
-  {pos:3, team:'G12A',gp:2,w:2,d:0,l:0,gf:7, ga:0, gd:7,  pts:6},
-  {pos:4, team:'G7A', gp:1,w:1,d:0,l:0,gf:14,ga:0, gd:14, pts:3},
-  {pos:5, team:'G8A', gp:2,w:1,d:0,l:1,gf:11,ga:3, gd:8,  pts:3},
-  {pos:6, team:'Staff',gp:2,w:1,d:0,l:1,gf:2,ga:3, gd:-1, pts:3},
-  {pos:7, team:'G9A', gp:1,w:0,d:0,l:1,gf:0, ga:1, gd:-1, pts:0},
-  {pos:8, team:'G6A', gp:2,w:0,d:0,l:2,gf:1, ga:8, gd:-7, pts:0},
-  {pos:9, team:'G12B',gp:2,w:0,d:0,l:2,gf:1, ga:26,gd:-25,pts:0},
-  {pos:10,team:'G6B', gp:2,w:0,d:0,l:2,gf:0, ga:29,gd:-29,pts:0},
+  {pos:1,team:'G11A',gp:2,w:2,d:0,l:0,gf:18,ga:0,gd:18,pts:6},
+  {pos:2,team:'G10A',gp:2,w:2,d:0,l:0,gf:17,ga:1,gd:16,pts:6},
+  {pos:3,team:'G12A',gp:2,w:2,d:0,l:0,gf:7,ga:0,gd:7,pts:6},
+  {pos:4,team:'G9A',gp:2,w:1,d:0,l:1,gf:10,ga:1,gd:9,pts:3},
+  {pos:5,team:'G8A',gp:2,w:1,d:0,l:1,gf:11,ga:3,gd:8,pts:3},
+  {pos:6,team:'G7A',gp:2,w:1,d:0,l:1,gf:14,ga:10,gd:4,pts:3},
+  {pos:7,team:'Staff',gp:2,w:1,d:0,l:1,gf:2,ga:3,gd:-1,pts:3},
+  {pos:8,team:'G6A',gp:2,w:0,d:0,l:2,gf:1,ga:8,gd:-7,pts:0},
+  {pos:9,team:'G12B',gp:2,w:0,d:0,l:2,gf:1,ga:26,gd:-25,pts:0},
+  {pos:10,team:'G6B',gp:2,w:0,d:0,l:2,gf:0,ga:29,gd:-29,pts:0},
 ];
 
 let MATCHES = [
@@ -825,104 +825,139 @@ function renderBracket(){
   const sf1h=byPos[1]||'TBD', sf1a=byPos[4]||'TBD';
   const sf2h=byPos[2]||'TBD', sf2a=byPos[3]||'TBD';
 
+  // result helpers, taken from the match data
+  const mById=id=>MATCHES.find(x=>x.id===id);
+  const mdDate=id=>{const m=mById(id);return m?m.date:'TBD';};
+  const winOf=id=>{const m=mById(id);if(!m||!m.played)return null;
+    if(m.sH>m.sA)return m.home; if(m.sA>m.sH)return m.away;
+    if(m.pH!=null&&m.pA!=null&&m.pH!==m.pA)return m.pH>m.pA?m.home:m.away; return null;};
+  const loserOf=id=>{const m=mById(id);const w=winOf(id);return w?(w===m.home?m.away:m.home):null;};
+  const resOf=id=>{const m=mById(id);if(!m||!m.played)return null;
+    return m.sH+' - '+m.sA+(m.pH!=null?' ('+m.pH+'-'+m.pA+' p)':'');};
+  const seedOf=t=>{const r=STANDINGS.find(x=>x.team===t);return r?r.pos:null;};
+  // semi-final box: winner with seed number, then score and date underneath (before the match: date and the two teams)
+  const sfLabel=id=>{const w=winOf(id);return w?(seedOf(w)?seedOf(w)+'. ':'')+w:mdDate(id);};
+  const sfSub=(id,short)=>{const m=mById(id);
+    if(winOf(id)) return resOf(id)+' \u00b7 '+(short?mdDate(id).slice(-5):mdDate(id));
+    return m?m.home+' vs '+m.away:'';};
+  const sf1w=winOf(11), sf2w=winOf(12), sf1l=loserOf(11), sf2l=loserOf(12);
+  // who plays in the Final and the Bronze Final (placeholders until the semi-finals are played)
+  const finT=[sf1w||'Winner SF1', sf2w||'Winner SF2'];
+  const broT=[sf1l||'Loser SF1', sf2l||'Loser SF2'];
+  const st=(team,w,l)=>team===w?'win':team===l?'lose':'';
+
+  const GREEN='#16a34a', RED='#dc2626', FONT='font-family="Roboto,sans-serif"';
   const BW=140, BH=36, R=6;
-  function box(x,y,label,sub,hi){
-    const fill=hi?'#1CABE2':'#f0f4f8', tc=hi?'#fff':'#1a1a2e', sc=hi?'rgba(255,255,255,0.7)':'#9ca3af';
-    return `<rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="${R}" fill="${fill}" stroke="${hi?'#0097cc':'#cbd5e1'}" stroke-width="1.5"/>
-      <text x="${x+BW/2}" y="${y+BH/2-3}" text-anchor="middle" font-family="Roboto,sans-serif" font-size="13" font-weight="600" fill="${tc}">${label}</text>
-      ${sub?`<text x="${x+BW/2}" y="${y+BH/2+11}" text-anchor="middle" font-family="Roboto,sans-serif" font-size="9" fill="${sc}">${sub}</text>`:''}`;
+  const look=(hi,s)=>({
+    fill:s==='win'?'#dcfce7':s==='lose'?'#fee2e2':hi?'#1CABE2':'#f0f4f8',
+    stroke:s==='win'?GREEN:s==='lose'?RED:hi?'#0097cc':'#cbd5e1',
+    tc:s==='lose'?'#991b1b':hi&&!s?'#fff':'#1a1a2e',
+    sc:s==='lose'?'#b91c1c':hi&&!s?'rgba(255,255,255,0.7)':'#9ca3af'});
+  function box(x,y,label,sub,hi,s){
+    const k=look(hi,s);
+    return `<rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="${R}" fill="${k.fill}" stroke="${k.stroke}" stroke-width="1.5"/>
+      <text x="${x+BW/2}" y="${y+BH/2-3}" text-anchor="middle" ${FONT} font-size="13" font-weight="600" fill="${k.tc}">${label}</text>
+      ${sub?`<text x="${x+BW/2}" y="${y+BH/2+11}" text-anchor="middle" ${FONT} font-size="9" fill="${k.sc}">${sub}</text>`:''}`;
+  }
+  // taller box for the Final and Bronze Final: title, the two teams, result
+  const BH3=48;
+  function box3(x,y,title,teams,result,hi){
+    const k=look(hi,'');
+    return `<rect x="${x}" y="${y}" width="${BW}" height="${BH3}" rx="${R}" fill="${k.fill}" stroke="${k.stroke}" stroke-width="1.5"/>
+      <text x="${x+BW/2}" y="${y+(result?13:17)}" text-anchor="middle" ${FONT} font-size="9" fill="${k.sc}">${title}</text>
+      <text x="${x+BW/2}" y="${y+(result?28:35)}" text-anchor="middle" ${FONT} font-size="12" font-weight="700" fill="${k.tc}">${teams}</text>
+      ${result?`<text x="${x+BW/2}" y="${y+41}" text-anchor="middle" ${FONT} font-size="10" fill="${k.sc}">${result}</text>`:''}`;
   }
   function lbl(x,y,t,sz,w,col){
-    return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Roboto,sans-serif" font-size="${sz||11}" font-weight="${w||400}" fill="${col||'#64748b'}">${t}</text>`;
+    return `<text x="${x}" y="${y}" text-anchor="middle" ${FONT} font-size="${sz||11}" font-weight="${w||400}" fill="${col||'#64748b'}">${t}</text>`;
   }
-  function hline(x1,y1,x2){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y1}" stroke="#cbd5e1" stroke-width="1.5"/>`;}
-  function vline(x,y1,y2){return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#cbd5e1" stroke-width="1.5"/>`;}
+  const line=(x1,y1,x2,y2,col,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col||'#cbd5e1'}" stroke-width="1.5"${dash?' stroke-dasharray="4 3"':''}/>`;
+  const hline=(x1,y1,x2,col,dash)=>line(x1,y1,x2,y1,col,dash);
+  const vline=(x,y1,y2,col,dash)=>line(x,y1,x,y2,col,dash);
 
-  // columns
-  const c0=20, c1=220, c2=420, c3=580;
-  // rows — vertically symmetric
-  const r1=70, r2=130, r3=200, r4=260; // SF1 top/bot, SF2 top/bot
-  const sfMid1=(r1+r2)/2+BH/2, sfMid2=(r3+r4)/2+BH/2;
-  const finalY=Math.round((sfMid1+sfMid2)/2)-BH/2;
-  const bronzeY=finalY+BH+16;
+  // columns and rows
+  const c0=20, c1=220, c2=470, c3=630;
+  const r1=70, r2=130, r3=200, r4=260;
+  const sfTop1=r1+BH/2+BH/4, sfTop2=r3+BH/2+BH/4;
+  const cy1=sfTop1+BH/2, cy2=sfTop2+BH/2;          // centres of the two semi-final boxes
+  const finalMid=Math.round((cy1+cy2)/2);
+  const finalTop=finalMid-BH3/2;
+  const bronzeTop=finalTop+BH3+16, bronzeMid=bronzeTop+BH3/2;
 
   let out='';
-  // Headers
   out+=lbl(c0+BW/2,45,'SEEDS',11,700,'#002F5F');
   out+=lbl(c1+BW/2,45,'SEMI-FINALS',11,700,'#002F5F');
   out+=lbl(c2+BW/2,45,'FINAL / BRONZE',11,700,'#002F5F');
   out+=lbl(c3+BW/2,45,'WINNER',11,700,'#002F5F');
 
-  // Seed boxes
-  out+=box(c0,r1,'1. '+sf1h,'Semi-final 1');
-  out+=box(c0,r2,'4. '+sf1a,'Semi-final 1');
-  out+=box(c0,r3,'2. '+sf2h,'Semi-final 2');
-  out+=box(c0,r4,'3. '+sf2a,'Semi-final 2');
+  // seeds: green if they won their semi-final, red if they lost it
+  out+=box(c0,r1,'1. '+sf1h,'Semi-final 1',false,st(sf1h,sf1w,sf1l));
+  out+=box(c0,r2,'4. '+sf1a,'Semi-final 1',false,st(sf1a,sf1w,sf1l));
+  out+=box(c0,r3,'2. '+sf2h,'Semi-final 2',false,st(sf2h,sf2w,sf2l));
+  out+=box(c0,r4,'3. '+sf2a,'Semi-final 2',false,st(sf2a,sf2w,sf2l));
 
-  // Connectors seeds -> SF boxes
+  // seeds -> semi-final boxes
   const sfX1=c0+BW, sfX2=c1;
-  const sf1My=r1+BH/2, sf1By=r2+BH/2;
-  const sf2My=r3+BH/2, sf2By=r4+BH/2;
+  const sf1My=r1+BH/2, sf1By=r2+BH/2, sf2My=r3+BH/2, sf2By=r4+BH/2;
   const sf1Mid=(sf1My+sf1By)/2, sf2Mid=(sf2My+sf2By)/2;
+  out+=hline(sfX1,sf1My,sfX1+40)+hline(sfX1,sf1By,sfX1+40)+vline(sfX1+40,sf1My,sf1By)+hline(sfX1+40,sf1Mid,sfX2);
+  out+=hline(sfX1,sf2My,sfX1+40)+hline(sfX1,sf2By,sfX1+40)+vline(sfX1+40,sf2My,sf2By)+hline(sfX1+40,sf2Mid,sfX2);
 
-  out+=hline(sfX1, sf1My, sfX1+40);
-  out+=hline(sfX1, sf1By, sfX1+40);
-  out+=vline(sfX1+40, sf1My, sf1By);
-  out+=hline(sfX1+40, sf1Mid, sfX2);
+  // semi-final boxes show the result once played, otherwise the date
+  out+=box(c1,sfTop1,sfLabel(11),sfSub(11),true);
+  out+=box(c1,sfTop2,sfLabel(12),sfSub(12),true);
 
-  out+=hline(sfX1, sf2My, sfX1+40);
-  out+=hline(sfX1, sf2By, sfX1+40);
-  out+=vline(sfX1+40, sf2My, sf2By);
-  out+=hline(sfX1+40, sf2Mid, sfX2);
+  // winners go to the Final (green), losers go to the Bronze Final (red, dashed)
+  const sfR=c1+BW, wX=sfR+60, lX=sfR+35;
+  const wy1=cy1-8, wy2=cy2-8, ly1=cy1+8, ly2=cy2+8;
+  out+=hline(sfR,wy1,wX,GREEN)+hline(sfR,wy2,wX,GREEN)+vline(wX,wy1,wy2,GREEN)+hline(wX,finalMid,c2,GREEN);
+  out+=hline(sfR,ly1,lX,RED,true)+hline(sfR,ly2,lX,RED,true)+vline(lX,ly1,ly2,RED,true)+hline(lX,bronzeMid,c2,RED,true);
+  out+=lbl((wX+c2)/2,finalMid-5,'WINNERS',9,700,GREEN);
+  out+=lbl((wX+c2)/2,bronzeMid-5,'LOSERS',9,700,RED);
 
-  // Match dates for the bracket, taken from the match data
-  const mdDate=id=>{const m=MATCHES.find(x=>x.id===id);return m?m.date:'TBD';};
-  // SF date boxes
-  out+=box(c1, r1+BH/2+BH/4, mdDate(11), 'Semi-final 1', true);
-  out+=box(c1, r3+BH/2+BH/4, mdDate(12), 'Semi-final 2', true);
+  // Final and Bronze Final: who plays who
+  out+=box3(c2,finalTop,'Final \u00b7 '+mdDate(14),finT[0]+' vs '+finT[1],resOf(14),true);
+  out+=box3(c2,bronzeTop,'Bronze Final \u00b7 '+mdDate(13),broT[0]+' vs '+broT[1],resOf(13),false);
 
-  // Connectors SF -> Final
-  const sfOut1=c1+BW, sfOut2=c2;
-  const sfY1=r1+BH/2+BH/4+BH/2, sfY2=r3+BH/2+BH/4+BH/2;
-  const finalMidY=(sfY1+sfY2)/2;
-  out+=hline(sfOut1,sfY1,sfOut1+40);
-  out+=hline(sfOut1,sfY2,sfOut1+40);
-  out+=vline(sfOut1+40,sfY1,sfY2);
-  out+=hline(sfOut1+40,finalMidY,sfOut2);
-
-  // Final + Bronze
-  const fY=Math.round(finalMidY-BH/2);
-  out+=box(c2,fY,mdDate(14),'Final',true);
-  out+=box(c2,fY+BH+16,mdDate(13),'Bronze');
-
-  // Final -> Winner
-  out+=hline(c2+BW, fY+BH/2, c3);
-  out+=box(c3,fY,'TBD','Winner',true);
+  // Final -> winner
+  out+=hline(c2+BW,finalMid,c3,GREEN);
+  out+=box(c3,finalMid-BH/2,winOf(14)||'TBD','Winner',true,winOf(14)?'win':'');
 
   svg.innerHTML=out;
+
   // compact version for phones
   const ms=document.getElementById('bracket-svg-m');
   if(ms){
-    const W=96,H=34,x0=0,x1=122,x2=244;
-    const F="font-family=\"Roboto,sans-serif\"";
-    const bx=(x,y,t,sub,hi)=>`<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="6" fill="${hi?'#1CABE2':'#f0f4f8'}" stroke="${hi?'#0097cc':'#cbd5e1'}" stroke-width="1.5"/>
-      <text x="${x+W/2}" y="${y+(sub?15:21)}" text-anchor="middle" ${F} font-size="12" font-weight="600" fill="${hi?'#fff':'#1a1a2e'}">${t}</text>
-      ${sub?`<text x="${x+W/2}" y="${y+27}" text-anchor="middle" ${F} font-size="8.5" fill="${hi?'rgba(255,255,255,0.8)':'#9ca3af'}">${sub}</text>`:''}`;
-    const hl=(xa,y,xb)=>`<line x1="${xa}" y1="${y}" x2="${xb}" y2="${y}" stroke="#cbd5e1" stroke-width="1.5"/>`;
-    const vl=(x,ya,yb)=>`<line x1="${x}" y1="${ya}" x2="${x}" y2="${yb}" stroke="#cbd5e1" stroke-width="1.5"/>`;
-    const hd=(x,t)=>`<text x="${x+W/2}" y="14" text-anchor="middle" ${F} font-size="10" font-weight="700" fill="#002F5F">${t}</text>`;
-    const s=[30,78,164,212];                    // seed box tops
-    const mid1=(s[0]+s[1]+H)/2, mid2=(s[2]+s[3]+H)/2;   // centres of each pair
-    const finalMid=(mid1+mid2)/2;
+    const W=96,H=34,H3=44,x0=0,x1=122,x2=244;
+    const bx=(x,y,t,sub,hi,s)=>{const k=look(hi,s);
+      return `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="6" fill="${k.fill}" stroke="${k.stroke}" stroke-width="1.5"/>
+      <text x="${x+W/2}" y="${y+(sub?15:21)}" text-anchor="middle" ${FONT} font-size="12" font-weight="600" fill="${k.tc}">${t}</text>
+      ${sub?`<text x="${x+W/2}" y="${y+27}" text-anchor="middle" ${FONT} font-size="8.5" fill="${k.sc}">${sub}</text>`:''}`;};
+    const bx3=(x,y,title,teams,result,hi)=>{const k=look(hi,'');
+      return `<rect x="${x}" y="${y}" width="${W}" height="${H3}" rx="6" fill="${k.fill}" stroke="${k.stroke}" stroke-width="1.5"/>
+      <text x="${x+W/2}" y="${y+(result?11:14)}" text-anchor="middle" ${FONT} font-size="8" fill="${k.sc}">${title}</text>
+      <text x="${x+W/2}" y="${y+(result?24:30)}" text-anchor="middle" ${FONT} font-size="9.5" font-weight="700" fill="${k.tc}">${teams}</text>
+      ${result?`<text x="${x+W/2}" y="${y+36}" text-anchor="middle" ${FONT} font-size="8.5" fill="${k.sc}">${result}</text>`:''}`;};
+    const hd=(x,t)=>`<text x="${x+W/2}" y="14" text-anchor="middle" ${FONT} font-size="10" font-weight="700" fill="#002F5F">${t}</text>`;
+    const s=[30,78,164,212];
+    const mid1=(s[0]+s[1]+H)/2, mid2=(s[2]+s[3]+H)/2;
+    const fMid=(mid1+mid2)/2, fTop=fMid-H3/2, bTop=fTop+H3+14, bMid=bTop+H3/2;
     let o=hd(x0,'SEEDS')+hd(x1,'SEMI-FINALS')+hd(x2,'FINAL');
-    o+=bx(x0,s[0],'1. '+sf1h)+bx(x0,s[1],'4. '+sf1a)+bx(x0,s[2],'2. '+sf2h)+bx(x0,s[3],'3. '+sf2a);
+    o+=bx(x0,s[0],'1. '+sf1h,'',false,st(sf1h,sf1w,sf1l))+bx(x0,s[1],'4. '+sf1a,'',false,st(sf1a,sf1w,sf1l));
+    o+=bx(x0,s[2],'2. '+sf2h,'',false,st(sf2h,sf2w,sf2l))+bx(x0,s[3],'3. '+sf2a,'',false,st(sf2a,sf2w,sf2l));
     [[s[0],s[1],mid1],[s[2],s[3],mid2]].forEach(([ya,yb,m])=>{
-      o+=hl(x0+W,ya+H/2,x0+W+13)+hl(x0+W,yb+H/2,x0+W+13)+vl(x0+W+13,ya+H/2,yb+H/2)+hl(x0+W+13,m,x1);
+      o+=hline(x0+W,ya+H/2,x0+W+13)+hline(x0+W,yb+H/2,x0+W+13)+vline(x0+W+13,ya+H/2,yb+H/2)+hline(x0+W+13,m,x1);
     });
-    o+=bx(x1,mid1-H/2,mdDate(11),'Semi-final 1',true)+bx(x1,mid2-H/2,mdDate(12),'Semi-final 2',true);
-    o+=hl(x1+W,mid1,x1+W+13)+hl(x1+W,mid2,x1+W+13)+vl(x1+W+13,mid1,mid2)+hl(x1+W+13,finalMid,x2);
-    o+=bx(x2,finalMid-H/2,mdDate(14),'Final',true);
-    o+=bx(x2,finalMid+H/2+18,mdDate(13),'Bronze Final');
+    o+=bx(x1,mid1-H/2,sfLabel(11),sfSub(11,true),true)+bx(x1,mid2-H/2,sfLabel(12),sfSub(12,true),true);
+    const r=x1+W, mw=r+17, ml=r+8;
+    const w1=mid1-6, w2=mid2-6, l1=mid1+6, l2=mid2+6;
+    o+=hline(r,w1,mw,GREEN)+hline(r,w2,mw,GREEN)+vline(mw,w1,w2,GREEN)+hline(mw,fMid,x2,GREEN);
+    o+=hline(r,l1,ml,RED,true)+hline(r,l2,ml,RED,true)+vline(ml,l1,l2,RED,true)+hline(ml,bMid,x2,RED,true);
+    o+=bx3(x2,fTop,'Final \u00b7 '+mdDate(14),finT[0]+' vs '+finT[1],resOf(14),true);
+    o+=bx3(x2,bTop,'Bronze \u00b7 '+mdDate(13),broT[0]+' vs '+broT[1],resOf(13),false);
+    // legend
+    o+=hline(0,268,22,GREEN)+`<text x="28" y="271" ${FONT} font-size="9" fill="#475569">Winners play the Final</text>`;
+    o+=hline(0,283,22,RED,true)+`<text x="28" y="286" ${FONT} font-size="9" fill="#475569">Losers play the Bronze Final</text>`;
     ms.innerHTML=o;
   }
 }
