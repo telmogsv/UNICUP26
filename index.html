@@ -129,6 +129,8 @@ tbody td:nth-child(2){text-align:left;font-weight:500}
 .team-name.away{text-align:right}
 .score-box{background:var(--dark);color:#fff;padding:3px 8px;border-radius:5px;font-weight:700;font-size:15px;min-width:50px;text-align:center}
 .score-box.pending{background:var(--muted);font-size:12px}
+.pens-note{display:block;font-size:10px;font-weight:500;opacity:.8;margin-top:1px}
+.sb-pens{font-size:15px;font-weight:500;color:rgba(255,255,255,.75);margin-top:2px}
 .match-scorers{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11px;color:var(--muted);margin-top:7px;padding-top:7px;border-top:1px solid var(--border)}
 .match-scorers-col{min-width:0;overflow-wrap:anywhere}
 .match-scorers-col.home{text-align:left}
@@ -546,25 +548,26 @@ let MATCHES = [
   {id:7, date:'Thu 19/11',home:'G10A', away:'Staff', sH:2,sA:0,played:true,stage:'2nd Round',scorers:{h:['Marcos','Hugo'],a:[]},lineup:{h:{f:'3-3-2',gk:'Pablo',rows:[['Africa','Ellias','Errol'],['Ollie','Marcos','Guillermo'],['Hugo','Niels']],bench:[]},a:{f:'3-3-2',gk:'',rows:[[],[],[]],bench:[]}}},
   {id:8, date:'Mon 30/11',home:'G6B',  away:'G11A', sH:0,sA:15,played:true,stage:'2nd Round',scorers:{h:[],a:['Marco','Marco','Marco','Alex O','Marco','Marco','Daniel','Daniel','Marco','Marco','Pedro','Daniel','Marco','Pedro','Daniel']},lineup:{h:{f:'3-3-2',gk:'',rows:[[],[],[]],bench:[]},a:{f:'3-2-3',gk:'Pedro',rows:[['Maximos','Daniel','Alex O'],['Marco','Alex P'],['Lazar','Louis','Amina']],bench:['Benjamin']}}},
   {id:9, date:'Tue 01/12',home:'G8A',  away:'G12B', sH:11,sA:0,played:true,stage:'2nd Round',scorers:{h:['Finley','Finley','Finley','Saul','Saul','Saul','Santiago','Santiago','Santiago','Mugil','Ayushman'],a:[]},lineup:{h:{f:'3-3-2',gk:'Miles',rows:[['Outa','Diego','Ayushman'],['Saul','Mugil','Aaron'],['Finley','Gaspard']],bench:[]},a:{f:'3-3-2',gk:'Evangeline',rows:[[],[],[]],bench:[]}}},
-  {id:10,date:'Thu 03/12',home:'G9A',  away:'G7A',  sH:10,sA:0,played:true,stage:'2nd Round',scorers:{h:[],a:[]},lineup:{h:{f:'3-3-2',gk:'Gabriel',rows:[[],[],[]],bench:[]},a:{f:'3-2-3',gk:'Marc',rows:[['Julia','Leo','Otto'],['Manuel','Alonso'],['Paul','Sergio','Noah']],bench:[]}}},
-  {id:11,date:'Fri 04/12',home:'G11A', away:'G9A',  sH:null,sA:null,played:false,stage:'Semi-final',scorers:{h:[],a:[]},lineup:{h:{f:'3-2-3',gk:'Pedro',rows:[['Maximos','Daniel','Alex O'],['Marco','Alex P'],['Lazar','Louis','Amina']],bench:['Benjamin']},a:{f:'3-3-2',gk:'Gabriel',rows:[[],[],[]],bench:[]}}},
+  {id:10,date:'Thu 03/12',home:'G9A',  away:'G7A',  sH:10,sA:0,played:true,stage:'2nd Round',scorers:{h:['Mario','Mario','Mario','Mario','Mario','Mario','Mario','Ed','Ed','Stefan'],a:[]},lineup:{h:{f:'3-3-2',gk:'Gabriel',rows:[[],[],[]],bench:[]},a:{f:'3-2-3',gk:'Marc',rows:[['Julia','Leo','Otto'],['Manuel','Alonso'],['Paul','Sergio','Noah']],bench:[]}}},
+  {id:11,date:'Fri 04/12',home:'G11A', away:'G9A',  sH:1,sA:1,pH:4,pA:3,played:true,stage:'Semi-final',scorers:{h:['Alex P'],a:['Mario']},lineup:{h:{f:'3-2-3',gk:'Pedro',rows:[['Maximos','Daniel','Alex O'],['Marco','Alex P'],['Lazar','Louis','Amina']],bench:['Benjamin']},a:{f:'3-3-2',gk:'Gabriel',rows:[[],[],[]],bench:[]}}},
   {id:12,date:'Mon 07/12',home:'G10A', away:'G12A', sH:null,sA:null,played:false,stage:'Semi-final',scorers:{h:[],a:[]},lineup:{h:{f:'3-3-2',gk:'Pablo',rows:[['Africa','Ellias','Errol'],['Ollie','Marcos','Guillermo'],['Hugo','Niels']],bench:[]},a:{f:'3-3-2',gk:'Javier',rows:[[],[],[]],bench:[]}}},
-  {id:13,date:'Tue 08/12',home:'TBD',  away:'TBD',  sH:null,sA:null,played:false,stage:'Bronze',   scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
-  {id:14,date:'Thu 10/12',home:'TBD',  away:'TBD',  sH:null,sA:null,played:false,stage:'Final',    scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
+  {id:13,date:'Tue 08/12',home:'G9A',  away:'TBD',  sH:null,sA:null,played:false,stage:'Bronze',   scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
+  {id:14,date:'Thu 10/12',home:'G11A', away:'TBD',  sH:null,sA:null,played:false,stage:'Final',    scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
 ];
 
 let GOLDEN_BOOT = [
   {rank:1, name:'Marco',        team:'G11A', goals:10,against:'G8A (\u00d72), G6B (\u00d78)'},
   {rank:2, name:'Paul',         team:'G7A',  goals:9, against:'G6B (\u00d79)'},
-  {rank:3, name:'Hugo',         team:'G10A', goals:5, against:'G12B (\u00d74), Staff'},
-  {rank:4, name:'Guillermo',    team:'G10A', goals:4, against:'G12B (\u00d74)'},
-  {rank:4, name:'Ollie',        team:'G10A', goals:4, against:'G12B (\u00d74)'},
-  {rank:4, name:'Daniel',       team:'G11A', goals:4, against:'G6B (\u00d74)'},
-  {rank:7, name:'Marcos',       team:'G10A', goals:3, against:'G12B (\u00d72), Staff'},
-  {rank:7, name:'Alejandro',    team:'G12A', goals:3, against:'G6A (\u00d73)'},
-  {rank:7, name:'Finley',       team:'G8A',  goals:3, against:'G12B (\u00d73)'},
-  {rank:7, name:'Saul',         team:'G8A',  goals:3, against:'G12B (\u00d73)'},
-  {rank:7, name:'Santiago',     team:'G8A',  goals:3, against:'G12B (\u00d73)'},
+  {rank:3, name:'Mario',        team:'G9A',  goals:8, against:'G7A (\u00d77), G11A'},
+  {rank:4, name:'Hugo',         team:'G10A', goals:5, against:'G12B (\u00d74), Staff'},
+  {rank:5, name:'Guillermo',    team:'G10A', goals:4, against:'G12B (\u00d74)'},
+  {rank:5, name:'Ollie',        team:'G10A', goals:4, against:'G12B (\u00d74)'},
+  {rank:5, name:'Daniel',       team:'G11A', goals:4, against:'G6B (\u00d74)'},
+  {rank:8, name:'Marcos',       team:'G10A', goals:3, against:'G12B (\u00d72), Staff'},
+  {rank:8, name:'Alejandro',    team:'G12A', goals:3, against:'G6A (\u00d73)'},
+  {rank:8, name:'Finley',       team:'G8A',  goals:3, against:'G12B (\u00d73)'},
+  {rank:8, name:'Saul',         team:'G8A',  goals:3, against:'G12B (\u00d73)'},
+  {rank:8, name:'Santiago',     team:'G8A',  goals:3, against:'G12B (\u00d73)'},
 ];
 
 let FAIR_PLAY = [
@@ -652,10 +655,10 @@ const MEDIA = {
 };
 
 let STATS = [
-  ['Matches played','9 / 14'],['Total goals','71'],['Goals per match','7.9'],
+  ['Matches played','11 / 14'],['Total goals','83'],['Goals per match','7.5'],
   ['Biggest win','G6B 0–15 G11A'],['Highest-scoring match','G12B 1–15 G10A'],
-  ['Penalty shootouts','0'],['Yellow cards','1'],['Red cards','0'],
-  ['Best attack','G11A (18 scored)'],['Best defence','G11A (0 conceded)'],
+  ['Penalty shootouts','1'],['Yellow cards','1'],['Red cards','0'],
+  ['Best attack','G11A (19 scored)'],['Best defence','G12A (0 conceded)'],
   ['Money raised','€226 / €238 (95%)']
 ];
 
@@ -714,7 +717,7 @@ function renderSchedule(){
   const STAGES=[['1st Round','1st Round'],['2nd Round','2nd Round'],['Semi-final','Semi-finals'],['Bronze','Bronze Final'],['Final','Final']];
   function card(m){
     const scoreHtml=m.played
-      ? `<div class="score-box">${m.sH} - ${m.sA}</div>`
+      ? `<div class="score-box">${m.sH} - ${m.sA}${m.pH!=null?`<span class="pens-note">${m.pH}-${m.pA} pens</span>`:''}</div>`
       : `<div class="score-box pending">vs</div>`;
     const sc=m.played&&(m.scorers.h.length||m.scorers.a.length)
       ? `<div class="match-scorers">
@@ -772,7 +775,7 @@ function openDetail(id,silent){
   currentDetail=id;
   if(!silent) showView('match-detail');
   const scoreHTML = m.played
-    ? `<div class="sb-score">${m.sH} &ndash; ${m.sA}</div>`
+    ? `<div class="sb-score">${m.sH} &ndash; ${m.sA}${m.pH!=null?`<div class="sb-pens">(${m.pH}-${m.pA} on penalties)</div>`:''}</div>`
     : `<div class="sb-upcoming">Not yet played</div>`;
 
   function scBlock(arr,team){
@@ -1247,9 +1250,11 @@ function parseHome(rows){
   // Matches: date, home, away, hg, ':', ag
   const found=[];
   rows.forEach(r=>{
-    const i=r.findIndex(c=>c.trim()===':');
+    const pRe=/^\(\s*(\d+)\s*[\u2013-]\s*(\d+)\s*p\s*\)$/i;
+    const i=r.findIndex(c=>c.trim()===':'||pRe.test(c.trim()));
     if(i>=4 && /^\d{1,2}\/\d{1,2}/.test(r[i-4])){
-      found.push({date:r[i-4],home:r[i-3],away:r[i-2],hg:r[i-1],ag:r[i+1]});
+      const pm=pRe.exec((r[i]||'').trim());
+      found.push({date:r[i-4],home:r[i-3],away:r[i-2],hg:r[i-1],ag:r[i+1],pH:pm?+pm[1]:null,pA:pm?+pm[2]:null});
     }
   });
   if(found.length>=10){
@@ -1266,6 +1271,8 @@ function parseHome(rows){
       m.played=played;
       m.sH=played?parseInt(f.hg,10):null;
       m.sA=played?parseInt(f.ag,10):null;
+      m.pH=(played&&f.pH!=null)?f.pH:null;
+      m.pA=(played&&f.pA!=null)?f.pA:null;
     });
     ok=true;
   }
