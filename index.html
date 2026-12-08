@@ -552,8 +552,8 @@ let MATCHES = [
   {id:10,date:'Thu 03/12',home:'G9A',  away:'G7A',  sH:10,sA:0,played:true,stage:'2nd Round',scorers:{h:['Mario','Mario','Mario','Mario','Mario','Mario','Mario','Ed','Ed','Stefan'],a:[]},lineup:{h:{f:'3-3-2',gk:'Gabriel',rows:[[],[],[]],bench:[]},a:{f:'3-2-3',gk:'Marc',rows:[['Julia','Leo','Otto'],['Manuel','Alonso'],['Paul','Sergio','Noah']],bench:[]}}},
   {id:11,date:'Fri 04/12',home:'G11A', away:'G9A',  sH:1,sA:1,pH:4,pA:3,played:true,stage:'Semi-final',scorers:{h:['Alex P'],a:['Mario']},lineup:{h:{f:'3-2-3',gk:'Pedro',rows:[['Maximos','Daniel','Alex O'],['Marco','Alex P'],['Lazar','Louis','Amina']],bench:['Benjamin']},a:{f:'3-3-2',gk:'Gabriel',rows:[[],[],[]],bench:[]}}},
   {id:12,date:'Mon 07/12',home:'G10A', away:'G12A', sH:2,sA:5,played:true,pin:true,stage:'Semi-final',scorers:{h:['Ollie','Marcos'],a:['Alejandro','Alfie','Andres','Maxime P','Javier']},lineup:{h:{f:'3-3-2',gk:'Pablo',rows:[['Africa','Ellias','Errol'],['Ollie','Marcos','Guillermo'],['Hugo','Niels']],bench:[]},a:{f:'3-3-2',gk:'Javier',rows:[[],[],[]],bench:[]}}},
-  {id:13,date:'Tue 08/12',home:'G9A',  away:'G10A',  sH:null,sA:null,played:false,stage:'Bronze',   scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
-  {id:14,date:'Thu 10/12',home:'G11A', away:'G12A',  sH:null,sA:null,played:false,stage:'Final',    scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
+  {id:13,date:'Thu 10/12',home:'G9A',  away:'G10A',fix:true, sH:null,sA:null,played:false,stage:'Bronze',   scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
+  {id:14,date:'Fri 11/12',home:'G11A', away:'G12A',fix:true, sH:null,sA:null,played:false,stage:'Final',    scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
 ];
 
 let GOLDEN_BOOT = [
@@ -1296,6 +1296,7 @@ function parseHome(rows){
   if(found.length>=10){
     found.forEach((f,idx)=>{
       const m=MATCHES.find(x=>x.id===idx+1); if(!m) return;
+      if(!m.fix){
       if(/^\d{2}\/\d{2}$/.test(f.date)){
         const [dd,mm]=f.date.split('/').map(Number);
         const wd=new Date(2026,mm-1,dd).toLocaleDateString('en-GB',{weekday:'short'});
@@ -1303,6 +1304,7 @@ function parseHome(rows){
       }
       if(f.home) m.home=f.home;
       if(f.away) m.away=f.away;
+      }
       const played=isNum(f.hg)&&isNum(f.ag);
       // sheet has no score yet but the built-in data does: keep the built-in result
       if(m.pin) return;
