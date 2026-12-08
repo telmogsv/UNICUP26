@@ -1303,6 +1303,8 @@ function parseHome(rows){
       if(f.home) m.home=f.home;
       if(f.away) m.away=f.away;
       const played=isNum(f.hg)&&isNum(f.ag);
+      // sheet has no score yet but the built-in data does: keep the built-in result
+      if(!played && m.played) return;
       m.played=played;
       m.sH=played?parseInt(f.hg,10):null;
       m.sA=played?parseInt(f.ag,10):null;
