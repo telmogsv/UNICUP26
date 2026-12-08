@@ -550,9 +550,9 @@ let MATCHES = [
   {id:9, date:'Tue 01/12',home:'G8A',  away:'G12B', sH:11,sA:0,played:true,stage:'2nd Round',scorers:{h:['Finley','Finley','Finley','Saul','Saul','Saul','Santiago','Santiago','Santiago','Mugil','Ayushman'],a:[]},lineup:{h:{f:'3-3-2',gk:'Miles',rows:[['Outa','Diego','Ayushman'],['Saul','Mugil','Aaron'],['Finley','Gaspard']],bench:[]},a:{f:'3-3-2',gk:'Evangeline',rows:[[],[],[]],bench:[]}}},
   {id:10,date:'Thu 03/12',home:'G9A',  away:'G7A',  sH:10,sA:0,played:true,stage:'2nd Round',scorers:{h:['Mario','Mario','Mario','Mario','Mario','Mario','Mario','Ed','Ed','Stefan'],a:[]},lineup:{h:{f:'3-3-2',gk:'Gabriel',rows:[[],[],[]],bench:[]},a:{f:'3-2-3',gk:'Marc',rows:[['Julia','Leo','Otto'],['Manuel','Alonso'],['Paul','Sergio','Noah']],bench:[]}}},
   {id:11,date:'Fri 04/12',home:'G11A', away:'G9A',  sH:1,sA:1,pH:4,pA:3,played:true,stage:'Semi-final',scorers:{h:['Alex P'],a:['Mario']},lineup:{h:{f:'3-2-3',gk:'Pedro',rows:[['Maximos','Daniel','Alex O'],['Marco','Alex P'],['Lazar','Louis','Amina']],bench:['Benjamin']},a:{f:'3-3-2',gk:'Gabriel',rows:[[],[],[]],bench:[]}}},
-  {id:12,date:'Mon 07/12',home:'G10A', away:'G12A', sH:null,sA:null,played:false,stage:'Semi-final',scorers:{h:[],a:[]},lineup:{h:{f:'3-3-2',gk:'Pablo',rows:[['Africa','Ellias','Errol'],['Ollie','Marcos','Guillermo'],['Hugo','Niels']],bench:[]},a:{f:'3-3-2',gk:'Javier',rows:[[],[],[]],bench:[]}}},
-  {id:13,date:'Tue 08/12',home:'G9A',  away:'TBD',  sH:null,sA:null,played:false,stage:'Bronze',   scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
-  {id:14,date:'Thu 10/12',home:'G11A', away:'TBD',  sH:null,sA:null,played:false,stage:'Final',    scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
+  {id:12,date:'Mon 07/12',home:'G10A', away:'G12A', sH:2,sA:5,played:true,stage:'Semi-final',scorers:{h:['Ollie','Marcos'],a:['Alejandro','Alfie','Andres','Maxime P','Javier']},lineup:{h:{f:'3-3-2',gk:'Pablo',rows:[['Africa','Ellias','Errol'],['Ollie','Marcos','Guillermo'],['Hugo','Niels']],bench:[]},a:{f:'3-3-2',gk:'Javier',rows:[[],[],[]],bench:[]}}},
+  {id:13,date:'Tue 08/12',home:'G9A',  away:'G10A',  sH:null,sA:null,played:false,stage:'Bronze',   scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
+  {id:14,date:'Thu 10/12',home:'G11A', away:'G12A',  sH:null,sA:null,played:false,stage:'Final',    scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
 ];
 
 let GOLDEN_BOOT = [
@@ -560,14 +560,14 @@ let GOLDEN_BOOT = [
   {rank:2, name:'Paul',         team:'G7A',  goals:9, against:'G6B (\u00d79)'},
   {rank:3, name:'Mario',        team:'G9A',  goals:8, against:'G7A (\u00d77), G11A'},
   {rank:4, name:'Hugo',         team:'G10A', goals:5, against:'G12B (\u00d74), Staff'},
-  {rank:5, name:'Guillermo',    team:'G10A', goals:4, against:'G12B (\u00d74)'},
-  {rank:5, name:'Ollie',        team:'G10A', goals:4, against:'G12B (\u00d74)'},
-  {rank:5, name:'Daniel',       team:'G11A', goals:4, against:'G6B (\u00d74)'},
-  {rank:8, name:'Marcos',       team:'G10A', goals:3, against:'G12B (\u00d72), Staff'},
-  {rank:8, name:'Alejandro',    team:'G12A', goals:3, against:'G6A (\u00d73)'},
-  {rank:8, name:'Finley',       team:'G8A',  goals:3, against:'G12B (\u00d73)'},
-  {rank:8, name:'Saul',         team:'G8A',  goals:3, against:'G12B (\u00d73)'},
-  {rank:8, name:'Santiago',     team:'G8A',  goals:3, against:'G12B (\u00d73)'},
+  {rank:4, name:'Ollie',        team:'G10A', goals:5, against:'G12B (\u00d74), G12A'},
+  {rank:6, name:'Guillermo',    team:'G10A', goals:4, against:'G12B (\u00d74)'},
+  {rank:6, name:'Daniel',       team:'G11A', goals:4, against:'G6B (\u00d74)'},
+  {rank:6, name:'Marcos',       team:'G10A', goals:4, against:'G12B (\u00d72), Staff, G12A'},
+  {rank:6, name:'Alejandro',    team:'G12A', goals:4, against:'G6A (\u00d73), G10A'},
+  {rank:10,name:'Finley',       team:'G8A',  goals:3, against:'G12B (\u00d73)'},
+  {rank:10,name:'Saul',         team:'G8A',  goals:3, against:'G12B (\u00d73)'},
+  {rank:10,name:'Santiago',     team:'G8A',  goals:3, against:'G12B (\u00d73)'},
 ];
 
 let FAIR_PLAY = [
