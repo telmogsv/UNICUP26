@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>UNICUP 26 — IST UNICEF Football Tournament</title>
 <link rel="icon" type="image/png" href="favicon.png">
@@ -1460,10 +1461,7 @@ async function loadMatchTab(m,force){
       const l=t.lineup[s];
       if(l.gk||l.rows.length||l.bench.length){ if(!l.f) l.f=m.lineup[s].f; m.lineup[s]=l; }
     });
-    if(t.scorers){
-      const n=o=>o.h.length+o.a.length;
-      if(!(m.pin&&n(t.scorers)<n(m.scorers))) m.scorers=t.scorers;
-    }
+    if(t.scorers && !m.pin) m.scorers=t.scorers;
     return true;
   }
   return false;
