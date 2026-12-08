@@ -550,7 +550,7 @@ let MATCHES = [
   {id:9, date:'Tue 01/12',home:'G8A',  away:'G12B', sH:11,sA:0,played:true,stage:'2nd Round',scorers:{h:['Finley','Finley','Finley','Saul','Saul','Saul','Santiago','Santiago','Santiago','Mugil','Ayushman'],a:[]},lineup:{h:{f:'3-3-2',gk:'Miles',rows:[['Outa','Diego','Ayushman'],['Saul','Mugil','Aaron'],['Finley','Gaspard']],bench:[]},a:{f:'3-3-2',gk:'Evangeline',rows:[[],[],[]],bench:[]}}},
   {id:10,date:'Thu 03/12',home:'G9A',  away:'G7A',  sH:10,sA:0,played:true,stage:'2nd Round',scorers:{h:['Mario','Mario','Mario','Mario','Mario','Mario','Mario','Ed','Ed','Stefan'],a:[]},lineup:{h:{f:'3-3-2',gk:'Gabriel',rows:[[],[],[]],bench:[]},a:{f:'3-2-3',gk:'Marc',rows:[['Julia','Leo','Otto'],['Manuel','Alonso'],['Paul','Sergio','Noah']],bench:[]}}},
   {id:11,date:'Fri 04/12',home:'G11A', away:'G9A',  sH:1,sA:1,pH:4,pA:3,played:true,stage:'Semi-final',scorers:{h:['Alex P'],a:['Mario']},lineup:{h:{f:'3-2-3',gk:'Pedro',rows:[['Maximos','Daniel','Alex O'],['Marco','Alex P'],['Lazar','Louis','Amina']],bench:['Benjamin']},a:{f:'3-3-2',gk:'Gabriel',rows:[[],[],[]],bench:[]}}},
-  {id:12,date:'Mon 07/12',home:'G10A', away:'G12A', sH:2,sA:5,played:true,stage:'Semi-final',scorers:{h:['Ollie','Marcos'],a:['Alejandro','Alfie','Andres','Maxime P','Javier']},lineup:{h:{f:'3-3-2',gk:'Pablo',rows:[['Africa','Ellias','Errol'],['Ollie','Marcos','Guillermo'],['Hugo','Niels']],bench:[]},a:{f:'3-3-2',gk:'Javier',rows:[[],[],[]],bench:[]}}},
+  {id:12,date:'Mon 07/12',home:'G10A', away:'G12A', sH:2,sA:5,played:true,pin:true,stage:'Semi-final',scorers:{h:['Ollie','Marcos'],a:['Alejandro','Alfie','Andres','Maxime P','Javier']},lineup:{h:{f:'3-3-2',gk:'Pablo',rows:[['Africa','Ellias','Errol'],['Ollie','Marcos','Guillermo'],['Hugo','Niels']],bench:[]},a:{f:'3-3-2',gk:'Javier',rows:[[],[],[]],bench:[]}}},
   {id:13,date:'Tue 08/12',home:'G9A',  away:'G10A',  sH:null,sA:null,played:false,stage:'Bronze',   scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
   {id:14,date:'Thu 10/12',home:'G11A', away:'G12A',  sH:null,sA:null,played:false,stage:'Final',    scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
 ];
@@ -1304,6 +1304,7 @@ function parseHome(rows){
       if(f.away) m.away=f.away;
       const played=isNum(f.hg)&&isNum(f.ag);
       // sheet has no score yet but the built-in data does: keep the built-in result
+      if(m.pin) return;
       if(!played && m.played) return;
       m.played=played;
       m.sH=played?parseInt(f.hg,10):null;
@@ -1459,7 +1460,10 @@ async function loadMatchTab(m,force){
       const l=t.lineup[s];
       if(l.gk||l.rows.length||l.bench.length){ if(!l.f) l.f=m.lineup[s].f; m.lineup[s]=l; }
     });
-    if(t.scorers) m.scorers=t.scorers;
+    if(t.scorers){
+      const n=o=>o.h.length+o.a.length;
+      if(!(m.pin&&n(t.scorers)<n(m.scorers))) m.scorers=t.scorers;
+    }
     return true;
   }
   return false;
