@@ -322,6 +322,18 @@ nav a:hover,nav a.active{color:var(--dark);border-bottom-color:var(--blue)}
 </div>
 
 <main>
+  <div id="champions-banner" role="button" tabindex="0" aria-label="UNICUP26 champions G12A. Tap for fireworks" style="max-width:900px;margin:12px auto;padding:18px 16px;border-radius:14px;text-align:center;cursor:pointer;background:linear-gradient(135deg,#002F5F 0%,#0058A3 55%,#1CABE2 100%);border:3px solid #ffd54a;box-shadow:0 4px 16px rgba(0,47,95,.25);color:#fff">
+    <div style="font-size:clamp(.75rem,2.4vw,.95rem);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#ffd54a">UNICUP26 Champions</div>
+    <div style="font-size:clamp(2rem,9vw,3.6rem);font-weight:900;line-height:1.1;margin:4px 0">G12A</div>
+    <div style="font-size:clamp(.9rem,2.8vw,1.15rem);font-weight:500">Final: G11A 0 &ndash; 1 G12A &middot; Javier scored the winner</div>
+  </div>
+  <script>
+  (function(){var b=document.getElementById('champions-banner');if(!b)return;
+    function go(){if(window.startFireworks)window.startFireworks();}
+    b.addEventListener('click',go);
+    b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  })();
+  </script>
   <div class="schedule-notice" role="note" style="max-width:900px;padding:14px 18px;border:3px solid #1CABE2;border-radius:12px;background:#fff;color:#0b3d5c;text-align:center;line-height:1.3;">
     <div style="font-size:clamp(1.1rem,3.4vw,1.75rem);font-weight:800;text-transform:uppercase">All game pictures can be seen in: ART (N:) &rarr; Football Tournament Nov 26</div>
     <div style="font-size:clamp(0.95rem,2.4vw,1.2rem);font-weight:600;margin-top:6px">Very funny pictures, we recommend you check to see memories from past games!</div>
@@ -1594,18 +1606,16 @@ function init(){
 init();
 </script>
 <script data-goatcounter="https://telmogsv.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<canvas id="fireworks" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:400"></canvas>
+<canvas id="fireworks" aria-hidden="true" style="display:none;position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:400"></canvas>
 <script>
-/* Fireworks on page load: runs about 9 seconds, then removes itself. Skipped for reduced-motion users. */
+/* Fireworks: play on page load and again when the champions banner is tapped. About 9 seconds each time. */
 (function(){
   var cv=document.getElementById('fireworks');
   if(!cv) return;
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){cv.remove();return;}
   var ctx=cv.getContext('2d'), W=0, H=0, dpr=Math.min(window.devicePixelRatio||1,2);
-  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
-  size(); addEventListener('resize',size);
   var COLORS=['#1CABE2','#00c2e0','#ffffff','#ffd54a','#ff7a59','#7ee0ff'];
-  var rockets=[], sparks=[], t0=performance.now(), DURATION=9000, lastLaunch=0, running=true;
+  var rockets=[], sparks=[], t0=0, DURATION=9000, lastLaunch=0, running=false;
+  function size(){W=window.innerWidth;H=window.innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
   function launch(x){
     rockets.push({x:x==null?W*(0.15+Math.random()*0.7):x, y:H, vy:-(H*0.0105+Math.random()*H*0.004), tx:H*(0.15+Math.random()*0.3), c:COLORS[Math.random()*COLORS.length|0]});
   }
@@ -1616,9 +1626,10 @@ init();
       sparks.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,decay:0.008+Math.random()*0.010,c:i%3?c:c2});
     }
   }
-  function frame(now){
+  function stop(){running=false;rockets=[];sparks=[];ctx.clearRect(0,0,W,H);cv.style.display='none';}
+  function frame(){
     if(!running) return;
-    var el=now-t0;
+    var now=Date.now(), el=now-t0;
     ctx.globalCompositeOperation='destination-out';
     ctx.fillStyle='rgba(0,0,0,0.22)';
     ctx.fillRect(0,0,W,H);
@@ -1626,21 +1637,29 @@ init();
     if(el<DURATION && now-lastLaunch>(el<1500?260:520)){lastLaunch=now;launch();}
     for(var i=rockets.length-1;i>=0;i--){
       var r=rockets[i]; r.y+=r.vy; r.vy*=0.985;
-      ctx.fillStyle=r.c; ctx.beginPath(); ctx.arc(r.x,r.y,2,0,6.2832); ctx.fill();
+      ctx.globalAlpha=1; ctx.fillStyle=r.c; ctx.beginPath(); ctx.arc(r.x,r.y,2.5,0,6.2832); ctx.fill();
       if(r.y<=r.tx||r.vy>-1.5){burst(r.x,r.y,r.c);rockets.splice(i,1);}
     }
     for(var j=sparks.length-1;j>=0;j--){
       var p=sparks[j]; p.x+=p.vx; p.y+=p.vy; p.vx*=0.985; p.vy=p.vy*0.985+0.035; p.life-=p.decay;
       if(p.life<=0){sparks.splice(j,1);continue;}
       ctx.globalAlpha=Math.max(p.life,0); ctx.fillStyle=p.c;
-      ctx.beginPath(); ctx.arc(p.x,p.y,1.8,0,6.2832); ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x,p.y,2,0,6.2832); ctx.fill();
     }
     ctx.globalAlpha=1;
-    if(el>=DURATION && !rockets.length && !sparks.length){running=false;cv.remove();removeEventListener('resize',size);return;}
+    if(el>=DURATION && !rockets.length && !sparks.length){stop();return;}
     requestAnimationFrame(frame);
   }
-  launch(W*0.3); launch(W*0.7);
-  requestAnimationFrame(frame);
+  function start(){
+    if(running) return;
+    size(); cv.style.display='block';
+    running=true; t0=Date.now(); lastLaunch=0;
+    launch(W*0.3); launch(W*0.7);
+    requestAnimationFrame(frame);
+  }
+  window.addEventListener('resize',function(){if(running)size();});
+  window.startFireworks=start;
+  start();
 })();
 </script>
 </body>
