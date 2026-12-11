@@ -553,7 +553,7 @@ let MATCHES = [
   {id:11,date:'Fri 04/12',home:'G11A', away:'G9A',  sH:1,sA:1,pH:4,pA:3,played:true,stage:'Semi-final',scorers:{h:['Alex P'],a:['Mario']},lineup:{h:{f:'3-2-3',gk:'Pedro',rows:[['Maximos','Daniel','Alex O'],['Marco','Alex P'],['Lazar','Louis','Amina']],bench:['Benjamin']},a:{f:'3-3-2',gk:'Gabriel',rows:[[],[],[]],bench:[]}}},
   {id:12,date:'Mon 07/12',home:'G10A', away:'G12A', sH:2,sA:5,played:true,pin:true,stage:'Semi-final',scorers:{h:['Ollie','Marcos'],a:['Alejandro','Alfie','Andres','Maxime P','Javier']},lineup:{h:{f:'3-3-2',gk:'Pablo',rows:[['Africa','Ellias','Errol'],['Ollie','Marcos','Guillermo'],['Hugo','Niels']],bench:[]},a:{f:'3-3-2',gk:'Javier',rows:[[],[],[]],bench:[]}}},
   {id:13,date:'Thu 10/12',home:'G9A',  away:'G10A',fix:true, sH:null,sA:null,played:false,stage:'Bronze',   scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
-  {id:14,date:'Fri 11/12',home:'G11A', away:'G12A',fix:true, sH:null,sA:null,played:false,stage:'Final',    scorers:{h:[],a:[]},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
+  {id:14,date:'Fri 11/12',home:'G11A', away:'G12A', sH:0,sA:1,played:true,pin:true,stage:'Final',    scorers:{h:[],a:['Javier']},lineup:{h:{f:'',gk:'',rows:[[],[],[]],bench:[]},a:{f:'',gk:'',rows:[[],[],[]],bench:[]}}},
 ];
 
 let GOLDEN_BOOT = [
@@ -1594,5 +1594,54 @@ function init(){
 init();
 </script>
 <script data-goatcounter="https://telmogsv.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<canvas id="fireworks" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:400"></canvas>
+<script>
+/* Fireworks on page load: runs about 9 seconds, then removes itself. Skipped for reduced-motion users. */
+(function(){
+  var cv=document.getElementById('fireworks');
+  if(!cv) return;
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){cv.remove();return;}
+  var ctx=cv.getContext('2d'), W=0, H=0, dpr=Math.min(window.devicePixelRatio||1,2);
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  size(); addEventListener('resize',size);
+  var COLORS=['#1CABE2','#00c2e0','#ffffff','#ffd54a','#ff7a59','#7ee0ff'];
+  var rockets=[], sparks=[], t0=performance.now(), DURATION=9000, lastLaunch=0, running=true;
+  function launch(x){
+    rockets.push({x:x==null?W*(0.15+Math.random()*0.7):x, y:H, vy:-(H*0.0105+Math.random()*H*0.004), tx:H*(0.15+Math.random()*0.3), c:COLORS[Math.random()*COLORS.length|0]});
+  }
+  function burst(x,y,c){
+    var n=(W<600?45:80)+(Math.random()*30|0), c2=COLORS[Math.random()*COLORS.length|0];
+    for(var i=0;i<n;i++){
+      var a=Math.PI*2*i/n, v=1.5+Math.random()*3.2;
+      sparks.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,decay:0.008+Math.random()*0.010,c:i%3?c:c2});
+    }
+  }
+  function frame(now){
+    if(!running) return;
+    var el=now-t0;
+    ctx.globalCompositeOperation='destination-out';
+    ctx.fillStyle='rgba(0,0,0,0.22)';
+    ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    if(el<DURATION && now-lastLaunch>(el<1500?260:520)){lastLaunch=now;launch();}
+    for(var i=rockets.length-1;i>=0;i--){
+      var r=rockets[i]; r.y+=r.vy; r.vy*=0.985;
+      ctx.fillStyle=r.c; ctx.beginPath(); ctx.arc(r.x,r.y,2,0,6.2832); ctx.fill();
+      if(r.y<=r.tx||r.vy>-1.5){burst(r.x,r.y,r.c);rockets.splice(i,1);}
+    }
+    for(var j=sparks.length-1;j>=0;j--){
+      var p=sparks[j]; p.x+=p.vx; p.y+=p.vy; p.vx*=0.985; p.vy=p.vy*0.985+0.035; p.life-=p.decay;
+      if(p.life<=0){sparks.splice(j,1);continue;}
+      ctx.globalAlpha=Math.max(p.life,0); ctx.fillStyle=p.c;
+      ctx.beginPath(); ctx.arc(p.x,p.y,1.8,0,6.2832); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if(el>=DURATION && !rockets.length && !sparks.length){running=false;cv.remove();removeEventListener('resize',size);return;}
+    requestAnimationFrame(frame);
+  }
+  launch(W*0.3); launch(W*0.7);
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
